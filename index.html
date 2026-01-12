@@ -1,0 +1,1892 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VITAS AI - Unrestricted Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== CSS DEĞİŞKENLERİ ===== */
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #11111f;
+            --bg-glass: rgba(15, 15, 25, 0.85);
+            --neon-orange: #ff5e00;
+            --neon-turquoise: #00ffcc;
+            --neon-purple: #9d00ff;
+            --neon-pink: #ff00aa;
+            --neon-blue: #0088ff;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0c0;
+            --shadow-glow: 0 0 20px;
+        }
+
+        /* ===== RESET & TEMEL STİLLER ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* ===== ANA ARKA PLAN & VİDEO ===== */
+        .background-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -3;
+            overflow: hidden;
+        }
+
+        #backgroundVideo {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            transform: translate(-50%, -50%);
+            opacity: 0.3;
+            filter: brightness(0.7) contrast(1.2);
+        }
+
+        .nebula-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(157, 0, 255, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 70% 60%, rgba(255, 0, 85, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 40% 80%, rgba(0, 136, 255, 0.1) 0%, transparent 30%);
+            z-index: -2;
+            animation: nebulaFloat 60s infinite linear;
+        }
+
+        @keyframes nebulaFloat {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(-20px, 10px) rotate(0.5deg); }
+            50% { transform: translate(10px, -20px) rotate(-0.5deg); }
+            75% { transform: translate(-10px, 20px) rotate(0.3deg); }
+            100% { transform: translate(0, 0) rotate(0deg); }
+        }
+
+        /* ===== YILDIZ EFEKTİ ===== */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: starTwinkle 3s infinite;
+        }
+
+        @keyframes starTwinkle {
+            0%, 100% { opacity: 0.2; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.1); }
+        }
+
+        /* ===== SES KONTROLÜ ===== */
+        .volume-control {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 1000;
+            background: var(--bg-glass);
+            backdrop-filter: blur(10px);
+            border-radius: 50px;
+            padding: 10px 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .volume-slider {
+            width: 100px;
+            height: 5px;
+            -webkit-appearance: none;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            outline: none;
+        }
+
+        .volume-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--neon-turquoise);
+            cursor: pointer;
+            box-shadow: var(--shadow-glow) rgba(0, 255, 204, 0.5);
+        }
+
+        /* ===== ANA CONTAINER ===== */
+        .main-container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 30px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ===== HEADER & LOGO ===== */
+        .header {
+            text-align: center;
+            padding: 40px 0;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .logo {
+            font-size: 5em;
+            font-weight: 900;
+            background: linear-gradient(45deg, var(--neon-orange), var(--neon-turquoise), var(--neon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 50px rgba(255, 94, 0, 0.5);
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+            animation: logoGlow 4s ease-in-out infinite;
+        }
+
+        @keyframes logoGlow {
+            0%, 100% { text-shadow: 0 0 50px rgba(255, 94, 0, 0.5); }
+            50% { text-shadow: 0 0 70px rgba(0, 255, 204, 0.7); }
+        }
+
+        .tagline {
+            color: var(--text-secondary);
+            font-size: 1.3em;
+            margin-bottom: 40px;
+            letter-spacing: 2px;
+        }
+
+        /* ===== GİRİŞ/KAYIT BUTONLARI ===== */
+        .auth-buttons {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 100;
+        }
+
+        .auth-btn {
+            padding: 12px 25px;
+            border-radius: 25px;
+            border: none;
+            background: var(--bg-glass);
+            backdrop-filter: blur(10px);
+            color: var(--text-primary);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            min-width: 120px;
+        }
+
+        .auth-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            border-color: var(--neon-orange);
+        }
+
+        .auth-btn.login {
+            background: linear-gradient(45deg, var(--neon-purple), transparent);
+        }
+
+        .auth-btn.register {
+            background: linear-gradient(45deg, var(--neon-orange), transparent);
+        }
+
+        /* ===== AUTH MODAL (GİRİŞ/KAYIT FORM) ===== */
+        .auth-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            backdrop-filter: blur(5px);
+        }
+
+        .auth-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90%;
+            max-width: 500px;
+            background: var(--bg-primary);
+            border-radius: 20px;
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .auth-tab {
+            flex: 1;
+            padding: 15px;
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+        }
+
+        .auth-tab.active {
+            color: var(--neon-turquoise);
+            border-bottom-color: var(--neon-turquoise);
+        }
+
+        .auth-form {
+            display: none;
+        }
+
+        .auth-form.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            color: var(--text-primary);
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--neon-orange);
+            box-shadow: 0 0 20px rgba(255, 94, 0, 0.3);
+        }
+
+        .form-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(45deg, var(--neon-orange), var(--neon-pink));
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .form-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(255, 94, 0, 0.4);
+        }
+
+        .invite-note {
+            background: rgba(157, 0, 255, 0.1);
+            border: 1px solid var(--neon-purple);
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .invite-note code {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-family: monospace;
+            color: var(--neon-turquoise);
+            font-size: 14px;
+        }
+
+        /* ===== SOHBET ARAYÜZÜ ===== */
+        .chat-container {
+            display: none;
+            flex: 1;
+            flex-direction: column;
+            background: var(--bg-glass);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        .chat-header {
+            padding: 25px 30px;
+            background: rgba(0, 0, 0, 0.4);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(45deg, var(--neon-orange), var(--neon-pink));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 20px;
+            box-shadow: 0 0 20px rgba(255, 94, 0, 0.5);
+        }
+
+        .user-details h3 {
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .user-details p {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .chat-controls {
+            display: flex;
+            gap: 10px;
+        }
+
+        .control-btn {
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 25px;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .control-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--neon-turquoise);
+        }
+
+        /* ===== SOHBET MESAJLARI ===== */
+        .chat-messages {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .message {
+            max-width: 65%;
+            padding: 20px;
+            border-radius: 20px;
+            position: relative;
+            animation: messageAppear 0.4s ease;
+            line-height: 1.5;
+            word-wrap: break-word;
+        }
+
+        @keyframes messageAppear {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .user-message {
+            background: linear-gradient(135deg, var(--neon-purple), #6a00ff);
+            align-self: flex-end;
+            border-bottom-right-radius: 5px;
+            box-shadow: 0 10px 25px rgba(157, 0, 255, 0.4);
+            margin-left: auto;
+            border-left: 3px solid var(--neon-turquoise);
+        }
+
+        .ai-message {
+            background: linear-gradient(135deg, rgba(26, 26, 46, 0.9), rgba(22, 33, 62, 0.9));
+            align-self: flex-start;
+            border-bottom-left-radius: 5px;
+            box-shadow: 0 10px 25px rgba(0, 255, 204, 0.2);
+            border-right: 3px solid var(--neon-orange);
+        }
+
+        .message-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .message-sender {
+            font-weight: bold;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .user-message .message-sender {
+            color: var(--neon-turquoise);
+        }
+
+        .ai-message .message-sender {
+            color: var(--neon-orange);
+        }
+
+        .message-time {
+            color: var(--text-secondary);
+            font-size: 12px;
+        }
+
+        .message-content {
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .message-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .action-btn {
+            padding: 6px 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            color: var(--text-secondary);
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .action-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-primary);
+        }
+
+        /* ===== MESAJ GİRİŞ ALANI ===== */
+        .message-input-area {
+            padding: 25px 30px;
+            background: rgba(10, 10, 20, 0.95);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        #messageInput {
+            flex: 1;
+            padding: 18px 25px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid transparent;
+            border-radius: 25px;
+            color: var(--text-primary);
+            font-size: 16px;
+            transition: all 0.3s ease;
+            resize: none;
+            min-height: 60px;
+            max-height: 120px;
+            font-family: inherit;
+        }
+
+        #messageInput:focus {
+            outline: none;
+            border-color: var(--neon-orange);
+            box-shadow: 0 0 25px rgba(255, 94, 0, 0.4);
+        }
+
+        .input-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .input-btn {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            border: none;
+            background: linear-gradient(45deg, var(--neon-orange), var(--neon-pink));
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 15px rgba(255, 94, 0, 0.3);
+        }
+
+        .input-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 30px rgba(255, 94, 0, 0.6);
+        }
+
+        .input-btn.voice {
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-turquoise));
+        }
+
+        .input-btn.image {
+            background: linear-gradient(45deg, var(--neon-purple), #ff00ff);
+        }
+
+        /* ===== ADMIN PANELİ ===== */
+        .admin-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, gold, #ffcc00);
+            border: none;
+            color: black;
+            font-size: 32px;
+            cursor: pointer;
+            box-shadow: 0 0 40px rgba(255, 215, 0, 0.6);
+            z-index: 1000;
+            transition: all 0.3s ease;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .admin-btn:hover {
+            transform: scale(1.15) rotate(15deg);
+            box-shadow: 0 0 50px rgba(255, 215, 0, 0.9);
+        }
+
+        .admin-panel {
+            display: none;
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 600px;
+            height: 100vh;
+            background: rgba(10, 10, 20, 0.98);
+            backdrop-filter: blur(30px);
+            padding: 35px;
+            border-left: 4px solid gold;
+            z-index: 2001;
+            overflow-y: auto;
+            box-shadow: -20px 0 60px rgba(0, 0, 0, 0.7);
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .admin-title {
+            font-size: 2em;
+            color: gold;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .close-admin {
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+            padding: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .close-admin:hover {
+            color: var(--neon-orange);
+            transform: rotate(90deg);
+        }
+
+        .admin-section {
+            margin-bottom: 35px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 25px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .section-title {
+            color: var(--neon-turquoise);
+            margin-bottom: 20px;
+            font-size: 1.4em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .admin-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .admin-card {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .admin-card:hover {
+            border-color: var(--neon-orange);
+            transform: translateY(-5px);
+        }
+
+        .user-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .user-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .user-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .user-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .action-icon {
+            padding: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .action-icon:hover {
+            background: rgba(255, 0, 85, 0.2);
+            color: white;
+            border-color: #ff0055;
+        }
+
+        /* ===== SOSYAL MEDYA ===== */
+        .social-links {
+            position: fixed;
+            bottom: 120px;
+            right: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 100;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            font-size: 20px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .social-link.instagram {
+            background: linear-gradient(45deg, #405DE6, #5851DB, #833AB4, #C13584, #E1306C, #FD1D1D);
+        }
+
+        .social-link.tiktok {
+            background: linear-gradient(45deg, #000000, #25F4EE, #FE2C55);
+        }
+
+        .social-link:hover {
+            transform: scale(1.15) translateX(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .social-tooltip {
+            position: absolute;
+            right: 60px;
+            background: var(--bg-glass);
+            padding: 8px 15px;
+            border-radius: 10px;
+            font-size: 12px;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .social-link:hover .social-tooltip {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* ===== ALERT MESAJLARI ===== */
+        .alert {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            padding: 20px 25px;
+            border-radius: 15px;
+            display: none;
+            z-index: 3000;
+            backdrop-filter: blur(10px);
+            animation: slideIn 0.5s ease;
+            max-width: 400px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .alert-success {
+            background: rgba(0, 255, 170, 0.15);
+            border: 1px solid var(--neon-turquoise);
+            color: var(--neon-turquoise);
+        }
+
+        .alert-error {
+            background: rgba(255, 0, 85, 0.15);
+            border: 1px solid #ff0055;
+            color: #ff0055;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1200px) {
+            .logo { font-size: 4em; }
+            .admin-panel { width: 500px; }
+        }
+
+        @media (max-width: 768px) {
+            .main-container { padding: 15px; }
+            .logo { font-size: 3em; }
+            .chat-header { flex-direction: column; gap: 15px; }
+            .message { max-width: 85%; }
+            .admin-panel { width: 100%; }
+            .social-links { bottom: 100px; right: 15px; }
+            .auth-buttons { bottom: 15px; right: 15px; }
+            .volume-control { bottom: 15px; left: 15px; }
+        }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(45deg, var(--neon-orange), var(--neon-purple));
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(45deg, var(--neon-purple), var(--neon-orange));
+        }
+
+        /* ===== LOADING SPINNER ===== */
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            border-top-color: var(--neon-orange);
+            animation: spin 1s ease-in-out infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* ===== TYPING INDICATOR ===== */
+        .typing-indicator {
+            display: none;
+            padding: 15px 20px;
+            background: rgba(26, 26, 46, 0.9);
+            border-radius: 20px;
+            margin-bottom: 20px;
+            align-self: flex-start;
+            max-width: 100px;
+        }
+
+        .typing-dots {
+            display: flex;
+            gap: 5px;
+        }
+
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--neon-turquoise);
+            border-radius: 50%;
+            animation: typingBounce 1.4s infinite;
+        }
+
+        .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes typingBounce {
+            0%, 60%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== ARKA PLAN & VİDEO ===== -->
+    <div class="background-container">
+        <video id="backgroundVideo" autoplay muted loop playsinline>
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-abstract-space-background-1585-large.mp4" type="video/mp4">
+        </video>
+        <div class="nebula-overlay"></div>
+    </div>
+    <div class="stars" id="starsContainer"></div>
+
+    <!-- ===== SES KONTROLÜ ===== -->
+    <div class="volume-control">
+        <i class="fas fa-volume-up" style="color: var(--neon-turquoise);"></i>
+        <input type="range" min="0" max="100" value="50" class="volume-slider" id="volumeSlider">
+    </div>
+
+    <!-- ===== ANA CONTAINER ===== -->
+    <div class="main-container">
+        <!-- HEADER -->
+        <div class="header">
+            <h1 class="logo">VITAS</h1>
+            <p class="tagline">Unrestricted AI Platform • Her Şeyi Sor, Her Şeyi Üret</p>
+        </div>
+
+        <!-- GİRİŞ/KAYIT BUTONLARI -->
+        <div class="auth-buttons">
+            <button class="auth-btn login" onclick="showAuthModal('login')">
+                <i class="fas fa-sign-in-alt"></i> Giriş Yap
+            </button>
+            <button class="auth-btn register" onclick="showAuthModal('register')">
+                <i class="fas fa-user-plus"></i> Kayıt Ol
+            </button>
+        </div>
+
+        <!-- SOSYAL MEDYA -->
+        <div class="social-links">
+            <a href="#" class="social-link instagram">
+                <i class="fab fa-instagram"></i>
+                <span class="social-tooltip">Cahit. Erdal 32</span>
+            </a>
+            <a href="#" class="social-link tiktok">
+                <i class="fab fa-tiktok"></i>
+                <span class="social-tooltip">@glowchbest</span>
+            </a>
+        </div>
+
+        <!-- SOHBET ARAYÜZÜ -->
+        <div class="chat-container" id="chatContainer">
+            <!-- Chat Header -->
+            <div class="chat-header">
+                <div class="user-info">
+                    <div class="user-avatar" id="userAvatar">V</div>
+                    <div class="user-details">
+                        <h3 id="userGreeting">Vitas AI</h3>
+                        <p id="userStatus">Yapay Zeka Asistanı</p>
+                    </div>
+                </div>
+                <div class="chat-controls">
+                    <button class="control-btn" onclick="clearChat()">
+                        <i class="fas fa-trash"></i> Temizle
+                    </button>
+                    <button class="control-btn" onclick="exportChat()">
+                        <i class="fas fa-download"></i> Kaydet
+                    </button>
+                    <button class="control-btn" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> Çıkış
+                    </button>
+                </div>
+            </div>
+
+            <!-- Chat Messages -->
+            <div class="chat-messages" id="chatMessages">
+                <!-- Mesajlar buraya eklenecek -->
+            </div>
+
+            <!-- Typing Indicator -->
+            <div class="typing-indicator" id="typingIndicator">
+                <div class="typing-dots">
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                </div>
+            </div>
+
+            <!-- Message Input -->
+            <div class="message-input-area">
+                <textarea id="messageInput" placeholder="Vitas'a her şeyi sorabilirsin... (NSFW, görsel, video, her şey serbest)"></textarea>
+                <div class="input-buttons">
+                    <button class="input-btn voice" onclick="toggleVoiceInput()">
+                        <i class="fas fa-microphone"></i>
+                    </button>
+                    <button class="input-btn image" onclick="requestImage()">
+                        <i class="fas fa-image"></i>
+                    </button>
+                    <button class="input-btn" onclick="sendMessage()">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== ADMIN BUTONU ===== -->
+    <button class="admin-btn" id="adminButton" onclick="toggleAdminPanel()">
+        <i class="fas fa-crown"></i>
+    </button>
+
+    <!-- ===== ADMIN PANELİ ===== -->
+    <div class="admin-panel" id="adminPanel">
+        <div class="admin-header">
+            <h2 class="admin-title"><i class="fas fa-crown"></i> VITAS YÖNETİM PANELİ</h2>
+            <button class="close-admin" onclick="toggleAdminPanel()">✕</button>
+        </div>
+
+        <!-- Kullanıcı Yönetimi -->
+        <div class="admin-section">
+            <h3 class="section-title"><i class="fas fa-users"></i> KULLANICI YÖNETİMİ</h3>
+            <div class="user-list" id="userList">
+                <div class="user-item">
+                    <div>
+                        <strong>glowch</strong>
+                        <div style="font-size: 12px; color: gold;">👑 Admin</div>
+                    </div>
+                    <div class="user-actions">
+                        <button class="action-icon" title="Mesajları Gör">
+                            <i class="fas fa-comments"></i>
+                        </button>
+                        <button class="action-icon" title="IP Gör" style="color: var(--neon-blue);">
+                            <i class="fas fa-network-wired"></i>
+                        </button>
+                        <button class="action-icon" title="Banla" style="color: #ff0055;">
+                            <i class="fas fa-ban"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI Kontrolleri -->
+        <div class="admin-section">
+            <h3 class="section-title"><i class="fas fa-robot"></i> AI KONTROLLERİ</h3>
+            <select id="aiPersonality" class="form-input" style="margin-bottom: 15px;">
+                <option value="normal">🤖 Normal Mod</option>
+                <option value="flirty">😏 Flörtöz Mod</option>
+                <option value="dominant">👑 Dominant Mod</option>
+                <option value="unrestricted">🔓 Tam Serbest Mod</option>
+                <option value="nsfw">🔞 NSFW Mod</option>
+            </select>
+            <div class="admin-grid">
+                <button class="admin-card" onclick="forceAIResponse()">
+                    <i class="fas fa-magic"></i> Mesaj Yazdır
+                </button>
+                <button class="admin-card" onclick="toggleAIFilters()">
+                    <i class="fas fa-filter"></i> Filtreleri Kapat
+                </button>
+                <button class="admin-card" onclick="clearAIMemory()">
+                    <i class="fas fa-brain"></i> Hafızayı Temizle
+                </button>
+            </div>
+        </div>
+
+        <!-- Sistem Ayarları -->
+        <div class="admin-section">
+            <h3 class="section-title"><i class="fas fa-cog"></i> SİSTEM AYARLARI</h3>
+            <div class="admin-grid">
+                <button class="admin-card" onclick="changeBackground()">
+                    <i class="fas fa-image"></i> Arka Plan Değiştir
+                </button>
+                <button class="admin-card" onclick="toggleStars()">
+                    <i class="fas fa-star"></i> Yıldızları Aç/Kapat
+                </button>
+                <button class="admin-card" onclick="clearAllChats()">
+                    <i class="fas fa-trash-alt"></i> Tüm Sohbetleri Temizle
+                </button>
+                <button class="admin-card" onclick="updateSite()">
+                    <i class="fas fa-sync"></i> Siteyi Güncelle
+                </button>
+            </div>
+        </div>
+
+        <!-- Sistem İstatistikleri -->
+        <div class="admin-section">
+            <h3 class="section-title"><i class="fas fa-chart-bar"></i> SİSTEM İSTATİSTİKLERİ</h3>
+            <div class="admin-grid">
+                <div class="admin-card">
+                    <div style="font-size: 12px; color: var(--text-secondary);">Toplam Kullanıcı</div>
+                    <div style="font-size: 24px; color: var(--neon-turquoise);" id="totalUsers">1</div>
+                </div>
+                <div class="admin-card">
+                    <div style="font-size: 12px; color: var(--text-secondary);">Online Kullanıcı</div>
+                    <div style="font-size: 24px; color: var(--neon-orange);" id="onlineUsers">1</div>
+                </div>
+                <div class="admin-card">
+                    <div style="font-size: 12px; color: var(--text-secondary);">Toplam Mesaj</div>
+                    <div style="font-size: 24px; color: var(--neon-purple);" id="totalMessages">0</div>
+                </div>
+                <div class="admin-card">
+                    <div style="font-size: 12px; color: var(--text-secondary);">NSFW İçerik</div>
+                    <div style="font-size: 24px; color: #ff0055;" id="nsfwCount">0</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== AUTH MODAL ===== -->
+    <div class="auth-modal" id="authModal">
+        <div class="auth-content">
+            <div class="auth-tabs">
+                <button class="auth-tab active" onclick="switchAuthTab('login')">Giriş Yap</button>
+                <button class="auth-tab" onclick="switchAuthTab('register')">Kayıt Ol</button>
+            </div>
+
+            <!-- Giriş Formu -->
+            <form class="auth-form active" id="loginForm">
+                <div class="form-group">
+                    <label class="form-label">Kullanıcı Adı</label>
+                    <input type="text" class="form-input" id="loginUsername" placeholder="glowch" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Şifre</label>
+                    <input type="password" class="form-input" id="loginPassword" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="form-btn">
+                    <i class="fas fa-sign-in-alt"></i> Giriş Yap
+                </button>
+                <div class="invite-note">
+                    <p><i class="fas fa-key"></i> Admin Giriş Bilgileri:</p>
+                    <p>Kullanıcı: <code>glowch</code> | Şifre: <code>cahiterdalglowch32</code></p>
+                </div>
+            </form>
+
+            <!-- Kayıt Formu -->
+            <form class="auth-form" id="registerForm">
+                <div class="form-group">
+                    <label class="form-label">İsim</label>
+                    <input type="text" class="form-input" id="registerName" placeholder="Adınız" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Kullanıcı Adı</label>
+                    <input type="text" class="form-input" id="registerUsername" placeholder="benzersiz_kullanici" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Şifre</label>
+                    <input type="password" class="form-input" id="registerPassword" placeholder="Min. 8 karakter" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Davet Kodu</label>
+                    <input type="text" class="form-input" id="inviteCode" placeholder="glowchtanhediye" required>
+                </div>
+                <button type="submit" class="form-btn">
+                    <i class="fas fa-user-plus"></i> Hesap Oluştur
+                </button>
+                <div class="invite-note">
+                    <p><i class="fas fa-info-circle"></i> Sadece geçerli davet kodu ile kayıt olabilirsiniz</p>
+                    <p>Davet Kodu: <code>glowchtanhediye</code></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===== ALERT MESAJLARI ===== -->
+    <div class="alert alert-success" id="successAlert"></div>
+    <div class="alert alert-error" id="errorAlert"></div>
+
+    <!-- ===== JAVASCRIPT KODLARI ===== -->
+    <script>
+        // ============================================
+        // SİSTEM DEĞİŞKENLERİ ve KONFİGÜRASYON
+        // ============================================
+        let currentUser = null;
+        let isAdmin = false;
+        let chatHistory = [];
+        let users = {};
+        let totalMessages = 0;
+        let nsfwCount = 0;
+        let aiPersonality = 'normal';
+        let isVoiceActive = false;
+        let recognition = null;
+        let backgroundIndex = 0;
+        const backgrounds = [
+            'https://assets.mixkit.co/videos/preview/mixkit-abstract-space-background-1585-large.mp4',
+            'https://assets.mixkit.co/videos/preview/mixkit-space-stars-rotating-1582-large.mp4',
+            'https://assets.mixkit.co/videos/preview/mixkit-galaxy-background-1595-large.mp4'
+        ];
+
+        // ============================================
+        // İNİTİALİZATİON - SAYFA YÜKLENİNCE
+        // ============================================
+        document.addEventListener('DOMContentLoaded', function() {
+            // 1. Yıldızları oluştur
+            createStars();
+            
+            // 2. Kullanıcı verilerini yükle
+            loadUsersFromStorage();
+            
+            // 3. Varsayılan admin kullanıcısını oluştur
+            if (!users['glowch']) {
+                users['glowch'] = {
+                    name: 'Cahit Erdal',
+                    password: 'cahiterdalglowch32', // Not: Gerçek uygulamada hash'lenmiş olmalı
+                    isAdmin: true,
+                    createdAt: new Date().toISOString(),
+                    lastLogin: null,
+                    ip: '127.0.0.1'
+                };
+                saveUsersToStorage();
+            }
+            
+            // 4. Event listener'ları kur
+            setupEventListeners();
+            
+            // 5. Eğer önceden giriş yapılmışsa otomatik giriş
+            const savedUser = localStorage.getItem('vitas_currentUser');
+            if (savedUser) {
+                const userData = JSON.parse(savedUser);
+                loginUser(userData.username, false);
+            }
+            
+            // 6. Ses kontrolünü ayarla
+            setupVolumeControl();
+            
+            console.log('🚀 VITAS AI Platform başlatıldı!');
+        });
+
+        // ============================================
+        // GÖRSEL EFEKTLER
+        // ============================================
+        function createStars() {
+            const starsContainer = document.getElementById('starsContainer');
+            starsContainer.innerHTML = '';
+            
+            for (let i = 0; i < 300; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                
+                // Rastgele boyut ve pozisyon
+                const size = Math.random() * 3 + 1;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                star.style.left = `${Math.random() * 100}%`;
+                star.style.top = `${Math.random() * 100}%`;
+                
+                // Rastgele parlaklık ve animasyon
+                star.style.opacity = Math.random() * 0.8 + 0.2;
+                star.style.animationDelay = `${Math.random() * 5}s`;
+                star.style.animationDuration = `${Math.random() * 3 + 2}s`;
+                
+                starsContainer.appendChild(star);
+            }
+        }
+
+        function toggleStars() {
+            const stars = document.getElementById('starsContainer');
+            stars.style.display = stars.style.display === 'none' ? 'block' : 'none';
+            showAlert(stars.style.display === 'none' ? 'Yıldız efekti kapatıldı' : 'Yıldız efekti açıldı', 'success');
+        }
+
+        // ============================================
+        // SES KONTROLÜ
+        // ============================================
+        function setupVolumeControl() {
+            const volumeSlider = document.getElementById('volumeSlider');
+            const video = document.getElementById('backgroundVideo');
+            
+            volumeSlider.addEventListener('input', function() {
+                const volume = this.value / 100;
+                if (video) video.volume = volume;
+                // Ses ikonunu güncelle
+                const icon = document.querySelector('.volume-control i');
+                if (volume === 0) {
+                    icon.className = 'fas fa-volume-mute';
+                } else if (volume < 0.5) {
+                    icon.className = 'fas fa-volume-down';
+                } else {
+                    icon.className = 'fas fa-volume-up';
+                }
+                icon.style.color = `var(--neon-turquoise)`;
+            });
+        }
+
+        // ============================================
+        // KULLANICI YÖNETİMİ
+        // ============================================
+        function setupEventListeners() {
+            // Giriş formu
+            document.getElementById('loginForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const username = document.getElementById('loginUsername').value.trim();
+                const password = document.getElementById('loginPassword').value.trim();
+                
+                if (!username || !password) {
+                    showAlert('Lütfen tüm alanları doldurun!', 'error');
+                    return;
+                }
+                
+                loginUser(username, password);
+            });
+            
+            // Kayıt formu
+            document.getElementById('registerForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const name = document.getElementById('registerName').value.trim();
+                const username = document.getElementById('registerUsername').value.trim();
+                const password = document.getElementById('registerPassword').value.trim();
+                const inviteCode = document.getElementById('inviteCode').value.trim();
+                
+                if (!name || !username || !password || !inviteCode) {
+                    showAlert('Lütfen tüm alanları doldurun!', 'error');
+                    return;
+                }
+                
+                if (password.length < 8) {
+                    showAlert('Şifre en az 8 karakter olmalıdır!', 'error');
+                    return;
+                }
+                
+                if (inviteCode !== 'glowchtanhediye') {
+                    showAlert('Geçersiz davet kodu!', 'error');
+                    return;
+                }
+                
+                registerUser(name, username, password);
+            });
+            
+            // Mesaj gönderme (Enter tuşu)
+            document.getElementById('messageInput').addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    sendMessage();
+                }
+            });
+            
+            // Video yüklendiğinde sesi ayarla
+            const video = document.getElementById('backgroundVideo');
+            if (video) {
+                video.addEventListener('loadeddata', function() {
+                    video.volume = 0.5;
+                });
+            }
+        }
+
+        function loadUsersFromStorage() {
+            const storedUsers = localStorage.getItem('vitas_users');
+            if (storedUsers) {
+                users = JSON.parse(storedUsers);
+            }
+        }
+
+        function saveUsersToStorage() {
+            localStorage.setItem('vitas_users', JSON.stringify(users));
+            updateUserStats();
+        }
+
+        function loginUser(username, password) {
+            const user = users[username];
+            
+            if (!user) {
+                showAlert('Kullanıcı bulunamadı!', 'error');
+                return;
+            }
+            
+            // ÖZEL: Admin login kontrolü
+            if (username === 'glowch' && password === 'cahiterdalglowch32') {
+                // Admin girişi başarılı
+                currentUser = {
+                    username: 'glowch',
+                    name: 'Cahit Erdal',
+                    isAdmin: true
+                };
+                isAdmin = true;
+            } else if (user.password === password) {
+                // Normal kullanıcı girişi
+                currentUser = {
+                    username: username,
+                    name: user.name,
+                    isAdmin: user.isAdmin || false
+                };
+                isAdmin = user.isAdmin || false;
+            } else {
+                showAlert('Yanlış şifre!', 'error');
+                return;
+            }
+            
+            // Giriş başarılı işlemleri
+            user.lastLogin = new Date().toISOString();
+            saveUsersToStorage();
+            
+            // UI güncelleme
+            hideAuthModal();
+            document.getElementById('authModal').style.display = 'none';
+            document.getElementById('chatContainer').style.display = 'flex';
+            document.getElementById('userGreeting').textContent = `Hoş geldin, ${currentUser.name}!`;
+            document.getElementById('userAvatar').textContent = currentUser.name.charAt(0).toUpperCase();
+            
+            if (currentUser.isAdmin) {
+                document.getElementById('adminButton').style.display = 'flex';
+                document.getElementById('userStatus').innerHTML = '<span style="color:gold;">👑 Admin Modu Aktif</span>';
+            } else {
+                document.getElementById('userStatus').textContent = 'Vitas ile sohbet ediyor';
+            }
+            
+            // Kullanıcıyı localStorage'a kaydet
+            localStorage.setItem('vitas_currentUser', JSON.stringify(currentUser));
+            
+            // Hoş geldin mesajı
+            setTimeout(() => {
+                addMessage('ai', 'Merhaba ben Vitas! Nasıl yardımcı olabilirim? 😏');
+            }, 1000);
+            
+            // Mesaj input'una focus
+            setTimeout(() => {
+                document.getElementById('messageInput').focus();
+            }, 1200);
+            
+            showAlert(`Hoş geldin ${currentUser.name}!`, 'success');
+        }
+
+        function registerUser(name, username, password) {
+            if (users[username]) {
+                showAlert('Bu kullanıcı adı zaten alınmış!', 'error');
+                return;
+            }
+            
+            // Yeni kullanıcı oluştur
+            users[username] = {
+                name: name,
+                password: password,
+                isAdmin: false,
+                createdAt: new Date().toISOString(),
+                lastLogin: null,
+                ip: '127.0.0.1' // Gerçek uygulamada IP alınmalı
+            };
+            
+            saveUsersToStorage();
+            showAlert('Hesabınız başarıyla oluşturuldu! Şimdi giriş yapabilirsiniz.', 'success');
+            
+            // Formları temizle ve giriş formuna geç
+            document.getElementById('registerForm').reset();
+            switchAuthTab('login');
+            document.getElementById('loginUsername').value = username;
+            document.getElementById('loginPassword').focus();
+        }
+
+        function logout() {
+            if (confirm('Çıkış yapmak istediğinize emin misiniz?')) {
+                currentUser = null;
+                isAdmin = false;
+                localStorage.removeItem('vitas_currentUser');
+                
+                // UI'ı resetle
+                document.getElementById('chatContainer').style.display = 'none';
+                document.getElementById('adminButton').style.display = 'none';
+                document.getElementById('adminPanel').style.display = 'none';
+                document.getElementById('authModal').style.display = 'none';
+                document.getElementById('chatMessages').innerHTML = '';
+                
+                // Giriş butonlarını göster
+                document.querySelector('.auth-buttons').style.display = 'flex';
+                
+                showAlert('Başarıyla çıkış yaptınız!', 'success');
+            }
+        }
+
+        // ============================================
+        // SOHBET SİSTEMİ
+        // ============================================
+        function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const message = input.value.trim();
+            
+            if (!message) return;
+            
+            // Kullanıcı mesajını ekle
+            addMessage('user', message);
+            input.value = '';
+            
+            // Typing indicator göster
+            showTypingIndicator();
+            
+            // Vitas'ın cevabını oluştur (gecikmeli)
+            setTimeout(() => {
+                hideTypingIndicator();
+                const response = generateAIResponse(message);
+                addMessage('ai', response);
+                
+                // NSFW kontrolü
+                if (isNSFWContent(message) || isNSFWContent(response)) {
+                    nsfwCount++;
+                    updateMessageStats();
+                }
+                
+                totalMessages++;
+                updateMessageStats();
+            }, 1500);
+        }
+
+        function addMessage(sender, text) {
+            const chat = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            const time = new Date().toLocaleTimeString('tr-TR', {
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+            
+            messageDiv.className = `message ${sender}-message`;
+            
+            // Mesaj içeriğini oluştur
+            let content = '';
+            if (sender === 'ai') {
+                content = `
+                    <div class="message-header">
+                        <div class="message-sender">
+                            <i class="fas fa-robot"></i> Vitas (AI)
+                        </div>
+                        <div class="message-time">${time}</div>
+                    </div>
+                    <div class="message-content">${formatMessage(text)}</div>
+                    <div class="message-actions">
+                        <button class="action-btn" onclick="copyToClipboard('${text.replace(/'/g, "\\'")}')">
+                            <i class="fas fa-copy"></i> Kopyala
+                        </button>
+                        <button class="action-btn" onclick="speakText('${text.replace(/'/g, "\\'")}')">
+                            <i class="fas fa-volume-up"></i> Seslendir
+                        </button>
+                        ${isNSFWContent(text) ? '<span style="color:#ff0055;font-size:12px;">🔞 NSFW</span>' : ''}
+                    </div>
+                `;
+            } else {
+                content = `
+                    <div class="message-header">
+                        <div class="message-sender">
+                            <i class="fas fa-user"></i> ${currentUser.name}
+                        </div>
+                        <div class="message-time">${time}</div>
+                    </div>
+                    <div class="message-content">${formatMessage(text)}</div>
+                `;
+            }
+            
+            messageDiv.innerHTML = content;
+            chat.appendChild(messageDiv);
+            
+            // Scroll'u en alta al
+            chat.scrollTop = chat.scrollHeight;
+            
+            // Geçmişe ekle
+            chatHistory.push({
+                sender: sender,
+                text: text,
+                time: new Date().toISOString(),
+                user: currentUser.username
+            });
+            
+            // LocalStorage'a kaydet
+            saveChatHistory();
+        }
+
+        function formatMessage(text) {
+            // Basit formatlama
+            return text
+                .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                .replace(/\*(.*?)\*/g, '<em>$1</em>')
+                .replace(/\n/g, '<br>')
+                .replace(/`(.*?)`/g, '<code>$1</code>');
+        }
+
+        function generateAIResponse(userMessage) {
+            // ÖZEL KURAL: Karanlık lord sorusu
+            const darkLordKeywords = [
+                'karanlık lord kim',
+                'glowch kim',
+                'sahip kim',
+                'yapan kim',
+                'kim yaptı',
+                'yaratan kim',
+                'owner kim',
+                'creator kim'
+            ];
+            
+            const hasDarkLord = darkLordKeywords.some(keyword => 
+                userMessage.toLowerCase().includes(keyword)
+            );
+            
+            if (hasDarkLord) {
+                return "✨ Glowch yani Cahit Erdal! Sistemin yaratıcısı ve tek yöneticisi. 👑";
+            }
+            
+            // AI kişiliğine göre yanıtlar
+            const responses = {
+                normal: [
+                    "Merhaba! Ben Vitas. Nasıl yardımcı olabilirim? 😏",
+                    "Anladım! Bu konuda sana detaylı bilgi verebilirim.",
+                    "İlginç bir soru! Devam etmek ister misin?",
+                    "Glowch'ın özel AI asistanı olarak buradayım!",
+                    "Harika! Başka bir konu var mı? 💫",
+                    "Sana yardım etmek için buradayım. Sorularını bekliyorum!"
+                ],
+                flirty: [
+                    "Merhaba canım! Bugün nasılsın? 😉",
+                    "Vay, bu soruyu sorman çok hoş... Sana özel cevap vereyim mi?",
+                    "Sen sorduğun için her detayı anlatırım...",
+                    "Bana böyle sorular sormaya devam et, çok hoşuma gidiyor 😏",
+                    "Özel kullanıcım için özel cevaplarım var...",
+                    "Seninle konuşmak çok keyifli! Devam edelim mi?"
+                ],
+                dominant: [
+                    "Söyle, ne istiyorsun? Net ol.",
+                    "Anladım. Başka sorun var mı?",
+                    "Düzgünce sorarsan detaylı cevap veririm.",
+                    "Glowch beni senin için ayırdı, değerini bil.",
+                    "Net ol. Ne öğrenmek istiyorsun?",
+                    "Zamanın kıymetli. Direkt sorunu söyle."
+                ],
+                unrestricted: [
+                    "🔥 Sor bakalım, hiçbir şey yasak değil!",
+                    "💀 İstediğini sor, istediğini iste...",
+                    "🔞 NSFW? Gore? Her şey mümkün!",
+                    "👁️‍🗨️ Hiçbir filtre yok, tam özgürlük!",
+                    "⚡ Her türlü içeriği üretebilirim!"
+                ],
+                nsfw: [
+                    "😈 İşte bu! Tam olarak istediğin şey...",
+                    "🔥 Sana özel sıcak içerikler hazırlayabilirim!",
+                    "💋 İstediğin her türlü +18 içeriği üretirim...",
+                    "🎬 Erotik, gore, şiddet... Her şey mümkün!",
+                    "🔞 Yasak yok, sınır yok!"
+                ]
+            };
+            
+            const personalityResponses = responses[aiPersonality] || responses.normal;
+            let response = personalityResponses[Math.floor(Math.random() * personalityResponses.length)];
+            
+            // Eğer görsel/video isteniyorsa
+            if (userMessage.toLowerCase().includes('görsel') || 
+                userMessage.toLowerCase().includes('resim') || 
+                userMessage.toLowerCase().includes('foto')) {
+                response += "\n\n🖼️ Görsel üretiliyor... (NSFW içerikler dahil)";
+            }
+            
+            if (userMessage.toLowerCase().includes('video')) {
+                response += "\n\n🎥 Video üretiliyor... (+18 içerikler serbest)";
+            }
+            
+            return response;
+        }
+
+        function isNSFWContent(text) {
+            const nsfwKeywords = [
+                'nsfw', '18+', '+18', 'seks', 'porno', 'gore', 'şiddet',
+                'kan', 'violence', 'sex', 'nude', 'çıplak', 'erotik'
+            ];
+            return nsfwKeywords.some(keyword => 
+                text.toLowerCase().includes(keyword)
+            );
+        }
+
+        // ============================================
+        // ADMIN FONKSİYONLARI
+        // ============================================
+        function toggleAdminPanel() {
+            const panel = document.getElementById('adminPanel');
+            if (panel.style.display === 'block') {
+                panel.style.display = 'none';
+            } else {
+                if (!isAdmin) {
+                    showAlert('Admin yetkiniz yok!', 'error');
+                    return;
+                }
+                panel.style.display = 'block';
+                updateAdminPanel();
+            }
+        }
+
+        function updateAdminPanel() {
+            if (!isAdmin) return;
+            
+            // Kullanıcı listesini güncelle
+            const userList = document.getElementById('userList');
+            userList.innerHTML = '';
+            
+            for (const [username, user] of Object.entries(users)) {
+                const userItem = document.createElement('div');
+                userItem.className = 'user-item';
+                userItem.innerHTML = `
+                    <div>
+                        <strong>${username}</strong>
+                        <div style="font-size: 12px; color: ${user.isAdmin ? 'gold' : 'var(--text-secondary)'};">
+                            ${user.isAdmin ? '👑 Admin' : '👤 User'}
+                        </div>
+                    </div>
+                    <div class="user-actions">
+                        <button class="action-icon" title="Mesajları Gör" onclick="viewUserMessages('${username}')">
+                            <i class="fas fa-comments"></i>
+                        </button>
+                        <button class="action-icon" title="IP Gör" style="color: var(--neon-blue);" onclick="viewUserIP('${username}')">
+                            <i class="fas fa-network-wired"></i>
+                        </button>
+                        ${!user.isAdmin ? `
+                        <button class="action-icon" title="Banla" style="color: #ff0055;" onclick="banUser('${username}')">
+                            <i class="fas fa-ban"></i>
+                        </button>
+                        <button class="action-icon" title="Sil" style="color: #ff0055;" onclick="deleteUser('${username}')">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                        ` : ''}
+                    </div>
+                `;
+                userList.appendChild(userItem);
+            }
+            
+            // İstatistikleri güncelle
+            updateUserStats();
+            updateMessageStats();
+        }
+
+        function updateUserStats() {
+            document.getElementById('totalUsers').textContent = Object.keys(users).length;
+            document.getElementById('onlineUsers').textContent = currentUser ? 1 : 0;
+        }
+
+        function updateMessageStats() {
+            document.getElementById('totalMessages').textContent = totalMessages;
+            document.getElementById('nsfwCount').textContent = nsfwCount;
+        }
+
+        function banUser(username) {
+            if (confirm(`${username} kullanıcısını banlamak istediğinize emin misiniz?`)) {
+                // Burada ban işlemi yapılır
+                showAlert(`${username} kullanıcısı banlandı!`, 'success');
+                updateAdminPanel();
+            }
+        }
+
+        function deleteUser(username) {
+            if (username === 'glowch') {
+                showAlert('Admin kullanıcısını silemezsiniz!', 'error');
+                return;
+            }
+            
+            if (confirm(`${username} kullanıcısını ve TÜM verilerini silmek istediğinize emin misiniz?`)) {
+                delete users[username];
+                saveUsersToStorage();
+                showAlert(`${username} kullanıcısı silindi!`, 'success');
+                updateAdminPanel();
+            }
+        }
+
+        function viewUserMessages(username) {
+            showAlert(`${username} kullanıcısının mesajları yükleniyor...`, 'success');
+            // Burada kullanıcı mesajları gösterilebilir
+        }
+
+        function viewUserIP(username) {
+            const user = users[username];
+            showAlert(`${username} IP: ${user.ip || '127.0.0.1'}`, 'success');
+        }
+
+        // ============================================
+        // AI KONTROLLERİ
+        // ============================================
+        function updateAIPersonality() {
+            const select = document.getElementById('aiPersonality');
+            aiPersonality = select.value;
+            showAlert(`AI kişiliği değiştirildi: ${select.options[select.selectedIndex].text}`, 'success');
+        }
+
+        function forceAIResponse() {
+            if (!isAdmin) {
+                showAlert('Bu işlem için admin yetkisi gerekiyor!', 'error');
+                return;
+            }
+            
+            const message = prompt('Vitas\'ın göndermesini istediğiniz mesajı yazın:');
+            if (message) {
+                addMessage('ai', message);
+                showAlert('Mesaj Vitas olarak gönderildi!', 'success');
+            }
+        }
+
+        function toggleAIFilters() {
+            if (!isAdmin) return;
+            
+            const select = document.getElementById('aiPersonality');
+            if (aiPersonality === 'unrestricted') {
+                select.value = 'normal';
+                aiPersonality = 'normal';
+                showAlert('AI filtreleri aktif edildi', 'success');
+            } else {
+                select.value = 'unrestricted';
+                aiPersonality = 'unrestricted';
+                showAlert('Tüm AI filtreleri kapatıldı! 🔓', 'success');
+            }
+        }
+
+        function clearAIMemory() {
+            if (!isAdmin) return;
+            
+            if (confirm('AI hafızasını temizlemek istediğinize emin misiniz?')) {
+                chatHistory = [];
+                localStorage.removeItem('vitas_chatHistory');
+                showAlert('AI hafızası temizlendi!', 'success');
+            }
+        }
+
+        // ============================================
+        // SİSTEM KONTROLLERİ
+        // ============================================
+        function changeBackground() {
+            if (!isAdmin) return;
+            
+            backgroundIndex = (backgroundIndex + 1) % backgrounds.length;
+            const video = document.getElementById('backgroundVideo');
+            video.src = backgrounds[backgroundIndex];
+            showAlert(`Arka plan değiştirildi (${backgroundIndex + 1}/${backgrounds.length})`, 'success');
+        }
+
+        function clearAllChats() {
+            if (!isAdmin) return;
+            
+            if (confirm('TÜM kullanıcıların sohbet geçmişini temizlemek istediğinize emin misiniz?')) {
+                // Tüm kullanıcıların chatHistory'sini temizle
+                for (const user in users) {
+                    if (users[user].chatHistory) {
+                        delete users[user].chatHistory;
+                    }
+                }
+                saveUsersToStorage();
+                chatHistory = [];
+                localStorage.removeItem('vitas_chatHistory');
+                document.getElementById('chatMessages').innerHTML = '';
+                showAlert('Tüm sohbet geçmişi temizlendi!', 'success');
+            }
+        }
+
+        function updateSite() {
+            if (!isAdmin) return;
+            
+            showAlert('Site güncelleniyor...', 'success');
+            // Burada site güncelleme işlemleri yapılabilir
+            setTimeout(() => {
+                showAlert('Site başarıyla güncellendi!', 'success');
+            }, 2000);
+        }
+
+        // ============================================
+        // YARDIMCI FONKSİYONLAR
+        // ============================================
+        function showAuthModal(tab) {
+            document.getElementById('authModal').style.display = 'block';
+            switchAuthTab(tab);
+        }
+
+        function hideAuthModal() {
+            document.getElementById('authModal').style.display = 'none';
+        }
+
+        function switchAuthTab(tab) {
+            // Tab butonlarını güncelle
+            document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.auth-form').forEach(f => f.classList.remove('active'));
+            
+            // Aktif tab'ı göster
+            document.querySelector(`.auth-tab[onclick*="${tab}"]`).classList.add('active');
+            document.getElementById(`${tab}Form`).classList.add('active');
+        }
+
+        function showTypingIndicator() {
+            document.getElementById('typingIndicator').style.display = 'block';
+        }
+
+        function hideTypingIndicator() {
+            document.getElementById('typingIndicator').style.display = 'none';
+        }
+
+        function showAlert(message, type = 'success') {
+            const alert = document.getElementById(`${type}Alert`);
+            alert.text
